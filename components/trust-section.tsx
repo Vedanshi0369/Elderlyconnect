@@ -23,7 +23,7 @@ export function TrustSection() {
       <div className="container mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {stats.map((stat, index) => (
-            <div key={index} className="text-center">
+            <div key={index} className="text-center animate-fadeInUp" style={{ animationDelay: `${index * 100}ms` }}>
               <p className="text-4xl md:text-5xl lg:text-6xl font-serif mb-2">
                 {stat.value}
               </p>

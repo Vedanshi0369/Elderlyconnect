@@ -69,7 +69,7 @@ const benefits = [
   {
     icon: Briefcase,
     title: "Competitive Pay",
-    description: "$25-45 per hour",
+    description: "₹200-350 per hour",
   },
   {
     icon: Shield,
@@ -628,8 +628,8 @@ export default function ApplyPage() {
         <div className="container mx-auto px-6 text-center">
           <p className="text-muted-foreground">
             Questions about applying?{" "}
-            <Link href="tel:1-800-555-0123" className="text-primary font-medium">
-              Call us at 1-800-555-0123
+            <Link href="tel:+91-1800-123-4567" className="text-primary font-medium">
+              Call us at +91 1800 123 4567
             </Link>
           </p>
         </div>

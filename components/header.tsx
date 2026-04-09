@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight, HeartHandshake } from "lucide-react";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -12,8 +12,11 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md">
       <nav className="container mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-20">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="text-2xl md:text-3xl font-serif tracking-tight text-foreground">
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="bg-primary text-primary-foreground p-2 text-2xl rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+              <HeartHandshake className="w-8 h-8 animate-pulse" />
+            </div>
+            <span className="text-2xl md:text-3xl font-serif font-bold tracking-tight text-foreground bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
               Elderly Connect
             </span>
           </Link>
@@ -21,7 +24,7 @@ export function Header() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-10">
             <Link
-              href="#services"
+              href="/#services"
               className="text-sm uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
             >
               Services
@@ -33,7 +36,7 @@ export function Header() {
               Professionals
             </Link>
             <Link
-              href="#how-it-works"
+              href="/#how-it-works"
               className="text-sm uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
             >
               How It Works
@@ -74,7 +77,7 @@ export function Header() {
           <div className="md:hidden py-8 border-t border-border">
             <div className="flex flex-col gap-6">
               <Link
-                href="#services"
+                href="/#services"
                 className="text-lg text-foreground hover:text-muted-foreground transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
               >
@@ -88,7 +91,7 @@ export function Header() {
                 Professionals
               </Link>
               <Link
-                href="#how-it-works"
+                href="/#how-it-works"
                 className="text-lg text-foreground hover:text-muted-foreground transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
               >

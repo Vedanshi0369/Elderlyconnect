@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 const benefits = [
   "Flexible schedule - work when you want",
   "Meaningful work helping seniors",
-  "Competitive pay: $25-40/hour",
+  "Competitive pay: ₹200-350/hour",
   "Full training and ongoing support",
 ];
 
@@ -50,7 +50,7 @@ export function BecomeProfessionalSection() {
           <div className="relative">
             <div className="aspect-square bg-primary-foreground/10 rounded-full flex items-center justify-center">
               <div className="text-center p-12">
-                <p className="text-6xl md:text-7xl font-serif mb-4">$35</p>
+                <p className="text-6xl md:text-7xl font-serif mb-4">₹250</p>
                 <p className="text-sm uppercase tracking-widest text-primary-foreground/70">
                   Average Hourly Rate
                 </p>

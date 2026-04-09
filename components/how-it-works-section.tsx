@@ -40,7 +40,7 @@ export function HowItWorksSection() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
           {steps.map((step, index) => (
-            <div key={index} className="relative">
+            <div key={index} className="relative animate-fadeInUp" style={{ animationDelay: `${index * 150}ms` }}>
               {/* Connector Line */}
               {index < steps.length - 1 && (
                 <div className="hidden lg:block absolute top-6 left-[calc(100%+1rem)] w-[calc(100%-2rem)] h-px bg-border" />

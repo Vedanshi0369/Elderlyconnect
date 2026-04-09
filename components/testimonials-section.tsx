@@ -2,21 +2,21 @@ import { Star } from "lucide-react";
 
 const testimonials = [
   {
-    name: "Margaret Thompson",
-    location: "Seattle, WA",
-    text: "I can finally video call my grandchildren! David was so patient with me and explained everything step by step. Worth every penny.",
+    name: "Rohan Sharma",
+    location: "Canada",
+    text: "My mother can finally video call us in Canada! Priya was so patient with her and explained everything step by step. It brings us so much peace of mind.",
     rating: 5,
   },
   {
-    name: "Robert Chen",
-    location: "San Francisco, CA",
-    text: "After my helper showed me how to use online banking, I no longer need to wait in line at the bank. It has changed my life completely.",
-    rating: 5,
+    name: "Kavita Gupta",
+    location: "USA",
+    text: "Since I moved to the USA, my dad felt disconnected. After his helper showed him how to use WhatsApp, we talk every day. It has changed his life completely.",
+    rating: 4,
   },
   {
-    name: "Dorothy Williams",
-    location: "Austin, TX",
-    text: "The professional who came was wonderful. She helped me set up my new phone and now I can text my family with photos!",
+    name: "Arun Patel",
+    location: "UK",
+    text: "The professional who came was wonderful. She helped my mom in Bangalore set up her new phone so we can share photos. Now my daughter in the UK gets to see her grandmother's daily updates!",
     rating: 5,
   },
 ];
@@ -38,28 +38,31 @@ export function TestimonialsSection() {
           {testimonials.map((testimonial, index) => (
             <div
               key={index}
-              className="border border-border p-8 md:p-10 hover:border-foreground/20 transition-colors duration-300"
+              className="border border-border p-8 md:p-10 hover:border-primary/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 bg-card rounded-2xl animate-fadeInUp"
+              style={{ animationDelay: `${index * 150}ms` }}
             >
               <div className="flex gap-1 mb-6">
                 {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star
+                   <Star
                     key={i}
-                    className="w-4 h-4 fill-foreground text-foreground"
+                    className="w-5 h-5 fill-primary text-primary"
                   />
                 ))}
               </div>
 
-              <p className="text-lg text-foreground leading-relaxed mb-8">
+              <p className="text-lg text-foreground leading-relaxed mb-8 italic">
                 &ldquo;{testimonial.text}&rdquo;
               </p>
 
-              <div className="pt-6 border-t border-border">
-                <p className="font-medium text-foreground">
-                  {testimonial.name}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {testimonial.location}
-                </p>
+              <div className="pt-6 border-t border-border flex items-center justify-between">
+                <div>
+                  <p className="font-bold text-foreground">
+                    {testimonial.name}
+                  </p>
+                  <p className="text-sm font-medium text-primary">
+                    Living in {testimonial.location}
+                  </p>
+                </div>
               </div>
             </div>
           ))}

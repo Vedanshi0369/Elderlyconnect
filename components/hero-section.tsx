@@ -4,29 +4,33 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center bg-background pt-20">
-      <div className="container mx-auto px-6 lg:px-12 py-20">
-        <div className="max-w-5xl mx-auto text-center">
+    <section className="relative min-h-screen bg-background pt-20 overflow-hidden flex flex-col lg:flex-row items-center">
+      <div className="container mx-auto px-6 lg:px-12 py-20 lg:w-1/2 flex items-center h-full relative z-10">
+        <div className="max-w-2xl text-left">
           {/* Eyebrow */}
-          <p className="text-sm uppercase tracking-[0.3em] text-muted-foreground mb-8">
-            Digital Assistance for Seniors
-          </p>
+          <div className="animate-fadeInDown mb-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-primary/20 bg-primary/10 text-primary text-sm font-bold tracking-widest uppercase shadow-sm">
+            <span className="relative flex h-3 w-3 mr-1">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-accent shadow-[0_0_8px_rgba(var(--accent),0.8)]"></span>
+            </span>
+            Available Worldwide
+          </div>
 
           {/* Main Headline */}
-          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-serif text-foreground leading-[0.95] tracking-tight mb-8 text-balance">
-            Helping seniors stay digitally connected
+          <h1 className="animate-fadeInUp animation-delay-100 text-5xl sm:text-6xl md:text-7xl lg:text-7xl font-serif text-foreground leading-[1.1] tracking-tight mb-8">
+            Helping seniors stay <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary animate-pulse relative inline-block">digitally connected</span>
           </h1>
 
           {/* Subheadline */}
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-12">
-            Book trained professionals who visit your home to help with phones, tablets, apps, and online services. Patient guidance at simple hourly rates.
+          <p className="animate-fadeInUp animation-delay-200 text-lg md:text-xl text-muted-foreground leading-relaxed mb-12 font-medium">
+            Book trusted, background-verified professionals to help with phones, tablets, apps, and online services. Patient guidance tailored for elders.
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <div className="animate-fadeInUp animation-delay-300 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
             <Button
               size="lg"
-              className="text-base px-8 py-6 rounded-full"
+              className="text-base px-8 py-7 rounded-full shadow-xl shadow-primary/20 hover:shadow-2xl hover:scale-105 transition-all duration-300 bg-primary/95 hover:bg-primary"
               asChild
             >
               <Link href="/book">
@@ -36,8 +40,8 @@ export function HeroSection() {
             </Button>
             <Button
               size="lg"
-              variant="ghost"
-              className="text-base px-8 py-6 rounded-full group"
+              variant="outline"
+              className="text-base px-8 py-7 rounded-full group hover:bg-primary hover:text-primary-foreground hover:border-transparent transition-all duration-300"
               asChild
             >
               <Link href="/apply">
@@ -47,17 +51,27 @@ export function HeroSection() {
             </Button>
           </div>
         </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-          <span className="text-xs uppercase tracking-widest text-muted-foreground">Scroll</span>
-          <div className="w-px h-12 bg-border" />
-        </div>
+      </div>
+      
+      {/* Right Side Image Container */}
+      <div className="w-full lg:w-1/2 h-[50vh] lg:h-screen relative overflow-hidden hidden lg:block">
+         {/* Decorative Overlay Gradient */}
+         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/20 to-transparent z-10" />
+         <img 
+            src="https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=2000&auto=format&fit=crop" 
+            alt="Elderly using technology" 
+            className="w-full h-full object-cover object-center animate-image-zoom rounded-l-[4rem] shadow-2xl relative z-0"
+          />
       </div>
 
-      {/* Decorative Elements */}
-      <div className="absolute top-1/4 left-12 w-24 h-24 border border-border rounded-full opacity-20 hidden lg:block" />
-      <div className="absolute bottom-1/4 right-12 w-16 h-16 border border-border rounded-full opacity-20 hidden lg:block" />
+      {/* Mobile only image */}
+      <div className="w-full h-64 lg:hidden relative overflow-hidden px-6 pb-12">
+         <img 
+            src="https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=2000&auto=format&fit=crop" 
+            alt="Elderly using technology" 
+            className="w-full h-full object-cover object-center rounded-3xl shadow-xl animate-image-zoom"
+          />
+      </div>
     </section>
   );
 }

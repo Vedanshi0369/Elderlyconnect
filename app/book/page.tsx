@@ -14,7 +14,7 @@ export default function BookPage() {
     <div className="min-h-screen bg-background">
       <Header />
 
-      <main>
+      <main className="pt-20">
         {/* Page Header */}
         <section className="bg-card border-b border-border py-12 md:py-16">
           <div className="container mx-auto px-6">

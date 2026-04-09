@@ -1,102 +1,107 @@
-import { Metadata } from "next";
+"use client";
+
+import { useState } from "react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ProfessionalCard, Professional } from "@/components/professional-card";
 import { Search, Filter, Star } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Our Professionals - Elderly Connect",
-  description:
-    "Browse our verified tech helpers ready to assist seniors with digital devices and technology.",
-};
-
 const professionals: Professional[] = [
   {
     id: "1",
-    name: "Sarah Mitchell",
+    name: "Priya Sharma",
     photo: "",
     rating: 4.9,
     reviewCount: 127,
     experience: "5 years",
-    location: "Seattle, WA",
+    location: "Mumbai, Maharashtra",
     specialties: ["Smartphones", "Video Calling", "Social Media", "Photos"],
-    hourlyRate: 45,
+    hourlyRate: 250,
     verified: true,
     bio: "Former IT teacher with a passion for helping seniors stay connected with their families through technology. Patient and thorough in all my sessions.",
   },
   {
     id: "2",
-    name: "David Chen",
+    name: "Rahul Desai",
     photo: "",
     rating: 5.0,
     reviewCount: 89,
     experience: "3 years",
-    location: "San Francisco, CA",
+    location: "Bangalore, Karnataka",
     specialties: ["Online Banking", "Security", "Payments", "Apps"],
-    hourlyRate: 50,
+    hourlyRate: 300,
     verified: true,
     bio: "Cybersecurity background with expertise in keeping seniors safe online. I specialize in secure banking and fraud prevention education.",
   },
   {
     id: "3",
-    name: "Patricia Johnson",
+    name: "Ananya Patel",
     photo: "",
     rating: 4.8,
     reviewCount: 203,
     experience: "7 years",
-    location: "Austin, TX",
+    location: "Ahmedabad, Gujarat",
     specialties: ["Tablets", "E-readers", "Email", "Shopping"],
-    hourlyRate: 40,
+    hourlyRate: 200,
     verified: true,
     bio: "Retired librarian who loves introducing seniors to the world of digital books, online shopping, and staying in touch via email.",
   },
   {
     id: "4",
-    name: "Michael Torres",
+    name: "Amit Singh",
     photo: "",
     rating: 4.7,
     reviewCount: 156,
     experience: "4 years",
-    location: "Phoenix, AZ",
+    location: "Delhi, NCR",
     specialties: ["Smart Home", "Voice Assistants", "TV Streaming", "WiFi"],
-    hourlyRate: 55,
+    hourlyRate: 350,
     verified: true,
     bio: "Smart home specialist who can help set up voice assistants, streaming services, and connected devices for easier daily living.",
   },
   {
     id: "5",
-    name: "Linda Williams",
+    name: "Sneha Reddy",
     photo: "",
     rating: 4.9,
     reviewCount: 178,
     experience: "6 years",
-    location: "Denver, CO",
+    location: "Hyderabad, Telangana",
     specialties: ["iPhones", "iPads", "FaceTime", "iCloud"],
-    hourlyRate: 45,
+    hourlyRate: 250,
     verified: true,
     bio: "Apple certified with deep knowledge of iOS devices. I make FaceTime calls with grandchildren and photo sharing simple and fun.",
   },
   {
     id: "6",
-    name: "James Anderson",
+    name: "Vikram Verma",
     photo: "",
     rating: 4.6,
     reviewCount: 94,
     experience: "2 years",
-    location: "Portland, OR",
+    location: "Pune, Maharashtra",
     specialties: ["Android", "Google Apps", "WhatsApp", "Zoom"],
-    hourlyRate: 40,
+    hourlyRate: 200,
     verified: true,
     bio: "Android specialist focused on Google ecosystem and video calling apps. Patient approach with step-by-step written instructions.",
   },
 ];
 
 export default function ProfessionalsPage() {
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredProfessionals = professionals.filter(
+    (p) =>
+      p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.specialties.some((s) => s.toLowerCase().includes(searchQuery.toLowerCase())) ||
+      p.location.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
 
-      <main className="flex-1">
+      <main className="flex-1 pt-20">
         {/* Page Header */}
         <section className="bg-primary/5 py-12 md:py-16 border-b border-border">
           <div className="container mx-auto px-6">
@@ -120,6 +125,8 @@ export default function ProfessionalsPage() {
                 <input
                   type="text"
                   placeholder="Search by name, specialty, or location..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-14 pr-6 py-4 text-lg rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
@@ -145,7 +152,7 @@ export default function ProfessionalsPage() {
             <p className="text-lg text-muted-foreground">
               Showing{" "}
               <span className="font-semibold text-foreground">
-                {professionals.length} professionals
+                {filteredProfessionals.length} professionals
               </span>{" "}
               in your area
             </p>
@@ -156,7 +163,7 @@ export default function ProfessionalsPage() {
         <section className="py-8 pb-16 bg-background">
           <div className="container mx-auto px-6">
             <div className="flex flex-col gap-6">
-              {professionals.map((professional) => (
+              {filteredProfessionals.map((professional) => (
                 <ProfessionalCard
                   key={professional.id}
                   professional={professional}

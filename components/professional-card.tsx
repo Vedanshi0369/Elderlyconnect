@@ -22,7 +22,7 @@ interface ProfessionalCardProps {
 
 export function ProfessionalCard({ professional }: ProfessionalCardProps) {
   return (
-    <div className="bg-card rounded-2xl border border-border p-6 shadow-sm hover:shadow-md transition-shadow">
+    <div className="bg-card rounded-2xl border border-border p-6 shadow-sm hover:border-primary/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 transform cursor-pointer">
       <div className="flex flex-col sm:flex-row gap-6">
         {/* Photo */}
         <div className="flex-shrink-0">
@@ -105,7 +105,7 @@ export function ProfessionalCard({ professional }: ProfessionalCardProps) {
               <span className="text-sm">per hour</span>
             </div>
             <p className="text-3xl font-bold text-primary">
-              ${professional.hourlyRate}
+              ₹{professional.hourlyRate}
             </p>
           </div>
           <Button

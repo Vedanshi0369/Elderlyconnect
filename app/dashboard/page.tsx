@@ -51,15 +51,15 @@ const timeOptions = [
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState({
-    firstName: "Sarah",
-    lastName: "Johnson",
-    email: "sarah.johnson@email.com",
-    phone: "(555) 123-4567",
-    address: "123 Main Street",
-    city: "San Francisco",
-    zipCode: "94102",
+    firstName: "Priya",
+    lastName: "Singh",
+    email: "priya.singh@email.com",
+    phone: "+91 98765 43210",
+    address: "Plot 42, Sector 15",
+    city: "Mumbai",
+    zipCode: "400053",
     bio: "Passionate about helping seniors navigate the digital world with patience and care. I specialize in making technology accessible and enjoyable for everyone.",
-    hourlyRate: 45,
+    hourlyRate: 250,
   });
 
   const [selectedSkills, setSelectedSkills] = useState<string[]>([
@@ -138,7 +138,7 @@ export default function ProfilePage() {
         <div className="flex items-center gap-6">
           <div className="relative">
             <div className="w-28 h-28 rounded-full bg-primary/10 flex items-center justify-center text-primary text-4xl font-bold border-4 border-primary/20">
-              SJ
+              PS
             </div>
             <button className="absolute bottom-0 right-0 w-10 h-10 bg-primary rounded-full flex items-center justify-center text-primary-foreground shadow-lg hover:bg-primary/90 transition-colors">
               <Camera className="w-5 h-5" />
@@ -271,7 +271,7 @@ export default function ProfilePage() {
             Hourly Rate
           </label>
           <div className="flex items-center gap-4">
-            <span className="text-3xl font-bold text-primary">$</span>
+            <span className="text-3xl font-bold text-primary">₹</span>
             <input
               type="number"
               value={profile.hourlyRate}

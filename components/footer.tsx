@@ -46,11 +46,11 @@ export function Footer() {
           <div>
             <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-6">Contact</h3>
             <ul className="space-y-3 text-foreground">
-              <li>1-800-CONNECT</li>
-              <li>help@elderlyconnect.com</li>
+              <li>+91 1800 123 4567</li>
+              <li>help@elderlyconnect.in</li>
               <li>
-                123 Care Street<br />
-                San Francisco, CA 94102
+                Plot 42, Sector 15<br />
+                Mumbai, Maharashtra 400053
               </li>
             </ul>
           </div>

@@ -37,59 +37,59 @@ interface Booking {
 const mockBookings: Booking[] = [
   {
     id: "1",
-    clientName: "Margaret Williams",
-    clientPhone: "(555) 987-6543",
+    clientName: "Meera Sharma",
+    clientPhone: "+91 98765 12345",
     service: "Phone & Tablet Setup",
     serviceIcon: Smartphone,
     date: "April 1, 2026",
     time: "10:00 AM",
     duration: 2,
-    address: "456 Oak Avenue, San Francisco, CA 94110",
+    address: "456 Oak Avenue, Mumbai, MH 400053",
     notes: "New iPhone 15, needs help setting up email and contacts.",
     status: "pending",
     earnings: 90,
   },
   {
     id: "2",
-    clientName: "Robert Chen",
-    clientPhone: "(555) 234-5678",
+    clientName: "Rajesh Gupta",
+    clientPhone: "+91 91234 56789",
     service: "Online Banking",
     serviceIcon: CreditCard,
     date: "April 2, 2026",
     time: "2:00 PM",
     duration: 1,
-    address: "789 Pine Street, San Francisco, CA 94108",
+    address: "789 Pine Street, New Delhi, DL 110001",
     notes: "Help with setting up mobile banking app.",
     status: "pending",
     earnings: 50,
   },
   {
     id: "3",
-    clientName: "Dorothy Miller",
-    clientPhone: "(555) 345-6789",
+    clientName: "Sushma Patel",
+    clientPhone: "+91 99887 76655",
     service: "Video Calling",
     serviceIcon: Video,
     date: "March 28, 2026",
     time: "11:00 AM",
     duration: 2,
-    address: "321 Elm Street, San Francisco, CA 94102",
+    address: "321 Elm Street, Ahmedabad, GJ 380015",
     notes: "Wants to learn Zoom to connect with grandchildren.",
     status: "accepted",
     earnings: 80,
   },
   {
     id: "4",
-    clientName: "James Thompson",
-    clientPhone: "(555) 456-7890",
+    clientName: "Vikram Verma",
+    clientPhone: "+91 98765 09876",
     service: "Phone & Tablet Setup",
     serviceIcon: Smartphone,
     date: "March 25, 2026",
     time: "9:00 AM",
     duration: 3,
-    address: "654 Maple Drive, San Francisco, CA 94115",
+    address: "654 Maple Drive, Bangalore, KA 560001",
     notes: "iPad setup and tutorial.",
     status: "completed",
-    earnings: 135,
+    earnings: 1350,
   },
 ];
 
@@ -166,7 +166,7 @@ export default function BookingsPage() {
           },
           {
             label: "Total Earnings",
-            value: `$${bookings.filter((b) => b.status === "completed").reduce((sum, b) => sum + b.earnings, 0)}`,
+            value: `₹${bookings.filter((b) => b.status === "completed").reduce((sum, b) => sum + b.earnings, 0)}`,
             color: "text-foreground",
           },
         ].map((stat) => (
@@ -293,7 +293,7 @@ export default function BookingsPage() {
                   <div className="text-right">
                     <p className="text-sm text-muted-foreground">Earnings</p>
                     <p className="text-3xl font-bold text-primary">
-                      ${booking.earnings}
+                      ₹{booking.earnings}
                     </p>
                   </div>
 

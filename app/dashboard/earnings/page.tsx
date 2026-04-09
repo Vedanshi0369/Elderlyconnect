@@ -21,12 +21,12 @@ interface EarningsData {
 }
 
 const monthlyData: EarningsData[] = [
-  { period: "March 2026", amount: 1840, sessions: 42, hours: 48 },
-  { period: "February 2026", amount: 1620, sessions: 36, hours: 42 },
-  { period: "January 2026", amount: 1450, sessions: 32, hours: 38 },
-  { period: "December 2025", amount: 980, sessions: 22, hours: 26 },
-  { period: "November 2025", amount: 1280, sessions: 28, hours: 32 },
-  { period: "October 2025", amount: 1560, sessions: 34, hours: 40 },
+  { period: "March 2026", amount: 18400, sessions: 42, hours: 48 },
+  { period: "February 2026", amount: 16200, sessions: 36, hours: 42 },
+  { period: "January 2026", amount: 14500, sessions: 32, hours: 38 },
+  { period: "December 2025", amount: 9800, sessions: 22, hours: 26 },
+  { period: "November 2025", amount: 12800, sessions: 28, hours: 32 },
+  { period: "October 2025", amount: 15600, sessions: 34, hours: 40 },
 ];
 
 interface Transaction {
@@ -150,7 +150,7 @@ export default function EarningsPage() {
           </div>
           <p className="text-muted-foreground text-base">This Month</p>
           <p className="text-4xl font-bold text-foreground mt-1">
-            ${currentMonth.amount.toLocaleString()}
+            ₹{currentMonth.amount.toLocaleString()}
           </p>
         </div>
 
@@ -160,7 +160,7 @@ export default function EarningsPage() {
           </div>
           <p className="text-muted-foreground text-base">Total Earnings</p>
           <p className="text-4xl font-bold text-foreground mt-1">
-            ${totalEarnings.toLocaleString()}
+            ₹{totalEarnings.toLocaleString()}
           </p>
         </div>
 
@@ -228,7 +228,7 @@ export default function EarningsPage() {
                 />
               </div>
               <div className="w-24 text-right text-lg font-bold text-foreground">
-                ${month.amount.toLocaleString()}
+                ₹{month.amount.toLocaleString()}
               </div>
             </div>
           ))}
@@ -241,7 +241,7 @@ export default function EarningsPage() {
               Avg. per Session
             </p>
             <p className="text-3xl font-bold text-primary mt-1">
-              ${avgPerSession}
+              ₹{avgPerSession}
             </p>
           </div>
           <div className="text-center">
@@ -324,7 +324,7 @@ export default function EarningsPage() {
                     </span>
                   </td>
                   <td className="py-4 px-2 text-right text-xl font-bold text-primary">
-                    ${tx.amount}
+                    ₹{tx.amount * 10}
                   </td>
                 </tr>
               ))}
@@ -349,7 +349,7 @@ export default function EarningsPage() {
             <p className="text-xl font-semibold text-foreground">
               April 4, 2026
             </p>
-            <p className="text-3xl font-bold text-primary mt-2">$320.00</p>
+            <p className="text-3xl font-bold text-primary mt-2">₹3200.00</p>
           </div>
         </div>
       </div>

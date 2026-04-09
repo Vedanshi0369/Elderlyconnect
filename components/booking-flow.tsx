@@ -27,42 +27,42 @@ const services = [
     icon: Smartphone,
     title: "Phone & Tablet Setup",
     description: "Learn to navigate your device, manage apps, and adjust settings.",
-    pricePerHour: 45,
+    pricePerHour: 250,
   },
   {
     id: "banking",
     icon: CreditCard,
     title: "Online Banking & Payments",
     description: "Safe guidance for online banking, bill payments, and digital transactions.",
-    pricePerHour: 50,
+    pricePerHour: 300,
   },
   {
     id: "video-calling",
     icon: Video,
     title: "Video Calling",
     description: "Connect with family through FaceTime, Zoom, WhatsApp, and more.",
-    pricePerHour: 40,
+    pricePerHour: 200,
   },
   {
     id: "messaging",
     icon: MessageCircle,
     title: "Messaging & Social Media",
     description: "Stay in touch through texts, emails, and social media platforms.",
-    pricePerHour: 40,
+    pricePerHour: 200,
   },
   {
     id: "shopping",
     icon: ShoppingCart,
     title: "Online Shopping",
     description: "Order groceries, medications, and essentials from the comfort of home.",
-    pricePerHour: 45,
+    pricePerHour: 250,
   },
   {
     id: "troubleshooting",
     icon: Settings,
     title: "Device Troubleshooting",
     description: "Fix common issues, update software, and optimize device performance.",
-    pricePerHour: 55,
+    pricePerHour: 350,
   },
 ];
 
@@ -228,7 +228,7 @@ export function BookingFlow() {
                         {service.description}
                       </p>
                       <p className="text-lg font-bold text-primary">
-                        ${service.pricePerHour}/hour
+                        ₹{service.pricePerHour}/hour
                       </p>
                     </div>
                   </div>
@@ -332,7 +332,7 @@ export function BookingFlow() {
               </div>
               {selectedServiceData && (
                 <p className="text-xl text-primary font-semibold mt-4">
-                  Estimated total: ${totalPrice}
+                  Estimated total: ₹{totalPrice}
                 </p>
               )}
             </div>
@@ -521,11 +521,11 @@ export function BookingFlow() {
                     Total Price
                   </p>
                   <p className="text-lg text-muted-foreground">
-                    ${selectedServiceData?.pricePerHour}/hour x {duration}{" "}
+                    ₹{selectedServiceData?.pricePerHour}/hour x {duration}{" "}
                     {duration === 1 ? "hour" : "hours"}
                   </p>
                 </div>
-                <p className="text-4xl font-bold text-primary">${totalPrice}</p>
+                <p className="text-4xl font-bold text-primary">₹{totalPrice}</p>
               </div>
             </div>
 
